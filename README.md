@@ -2,6 +2,10 @@
 
 **Detecting Silent Drug–Diet–Lifestyle Conflicts in Multi-Specialist Patient Care Using Generative AI**
 
+## 🚀 Live Demo
+
+**[Open the app](https://conflict-detector-7o48.onrender.com/)**
+
 CICD AI is a clinical decision-support **research prototype**. It reads instructions written by several specialists for the same (synthetic) patient and flags combinations that may be incompatible, even when each instruction is reasonable on its own. It combines NLP extraction, a Knowledge Graph, retrieval-augmented evidence, optional generative-AI explanations, documented severity/confidence scoring, and human-in-the-loop validation.
 
 > ⚠️ Not a diagnostic or prescribing system. It uses synthetic, fictional data only. Every finding is a *candidate* for review by a qualified clinician.
