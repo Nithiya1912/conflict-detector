@@ -36,7 +36,7 @@ On first start the backend creates `backend/cicd.db` (SQLite) and seeds the foll
 - 3 demo accounts
 - 7 synthetic cases, 6 of them pre-analysed
 - 3 sample diet plans
-- 15 synthetic evidence summaries
+- 16 synthetic evidence summaries
 - 20 test sessions
 - the Knowledge Graph relation set
 
@@ -126,11 +126,11 @@ Metrics are computed per category per session, with P = TP/(TP+FP), R = TP/(TP+F
 | Configuration | Precision | Recall | F1 | Pass / Fail / Needs review |
 |---|---|---|---|---|
 | Single-document baseline | Undefined | 0.0% | Undefined | 3 / 17 / 0 |
-| Cross-document without KG | 100% | 75.0% | 85.7% | 13 / 5 / 2 |
-| Cross-document without RAG | 100% | 95.0% | 97.4% | 5 / 6 / 9 |
-| Full pipeline | 100% | 95.0% | 97.4% | 19 / 1 / 0 |
+| Cross-document without KG | 100% | 80.0% | 88.9% | 14 / 4 / 2 |
+| Cross-document without RAG | 100% | 100% | 100% | 5 / 6 / 9 |
+| Full pipeline | 100% | 100% | 100% | 20 / 0 / 0 |
 
-How to read these numbers: the scenarios were written together with the demonstration rule set, so they measure whether the pipeline behaves as specified, not clinical accuracy. TS-20 (St John's wort, which is outside the lexicon) is a deliberate, documented failure.
+How to read these numbers: the scenarios were written together with the demonstration rule set, so they measure whether the pipeline behaves as specified, not clinical accuracy. TS-20 (St John's wort with sertraline) was originally a documented failure because the herb was outside the lexicon. It is now covered by rule R-DD-06, so all 20 scenarios pass with the full pipeline. A 100% score here reflects the rules and scenarios being written together, not real-world performance.
 
 ---
 
@@ -196,7 +196,7 @@ cd frontend && npx playwright install chromium && npm run e2e   # 6 journeys (de
 
 ## Known limitations
 
-- The lexicon and rule set are small and hand-curated for demonstration. Severity values need clinical verification.
+- The lexicon and rule set are small and hand-curated for demonstration (for example, St John's wort was added as a single rule). Severity values need clinical verification.
 - The evidence corpus is **synthetic** (clearly labelled). Add licensed guideline text through the Guideline Library (admin) for real retrieval.
 - TF-IDF retrieval is lexical. Swap in a dense embedding store for semantic recall.
 - Rejected findings are stored for evaluation. The system does **not** learn from them automatically.
