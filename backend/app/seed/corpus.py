@@ -10,6 +10,10 @@ ISSUER = "CICD AI synthetic demonstration corpus"
 LICENSE = "Synthetic text written for this prototype. Not a clinical guideline; do not cite."
 
 DOCS: list[tuple[str, str]] = [
+    ("SE-16 · SSRIs and St John's wort (synthetic summary)", """
+## Serotonergic combination
+St John's wort (hypericum) has serotonergic activity. Taking it with an SSRI such as sertraline or fluoxetine is commonly described as raising the risk of serotonin syndrome.
+"""),
     ("SE-01 · Warfarin and dietary vitamin K (synthetic summary)", """
 ## Background
 Warfarin is a vitamin K antagonist anticoagulant. Its effect is monitored with the INR.

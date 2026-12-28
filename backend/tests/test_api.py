@@ -98,7 +98,7 @@ def test_test_sessions_and_evaluation(app_client):
     assert len(r["ran"]) == 20
     s = r["summary"]
     assert s["executed"] == 20 and s["pass"] + s["fail"] + s["needs_review"] == 20
-    assert s["fail"] >= 1  # TS-20 documents a known limitation
+    assert s["fail"] == 0 and s["pass"] == 20
     ev = app_client.post("/api/evaluation/run", headers=H).json()
     assert set(ev["results"]) == {"single_document", "no_kg", "no_rag", "full"}
     assert ev["results"]["single_document"]["recall"] < ev["results"]["full"]["recall"]

@@ -68,6 +68,7 @@ LEXICON: list[LexEntry] = [
     _m("diazepam", (), ("benzodiazepine", "cns_depressant")),
     _m("zolpidem", (), ("sedative_hypnotic", "cns_depressant")),
     _m("omeprazole", (), ("proton_pump_inhibitor",)),
+    _m("st john's wort", ("st john’s wort", "st. john's wort", "st johns wort", "hypericum"), ("serotonergic_herb",)),
     # ---- Diet: foods ----
     _d("spinach", (), ("vitamin_k_rich",)),
     _d("kale", (), ("vitamin_k_rich",)),
@@ -229,6 +230,13 @@ RULES: list[Rule] = [
           evidence_query="benzodiazepine zolpidem sedative combination additive sedation",
           evidence_terms_a=["benzodiazepine", "lorazepam", "diazepam"], evidence_terms_b=["zolpidem", "sedative"],
           next_step="Confirm whether both sedatives are intended and clarify timing."),
+    _rule(id="R-DD-06", category="Drug–Drug", title="Serotonergic antidepressant with St John's wort",
+          a_classes=["ssri"], b_classes=["serotonergic_herb"], a_terms=["sertraline"], b_terms=["st john's wort"],
+          b_directions=ACTIVE, base_severity="high",
+          mechanism="St John's wort with an SSRI is commonly documented as a serotonin toxicity risk.",
+          evidence_query="ssri st john's wort serotonin syndrome",
+          evidence_terms_a=["ssri", "sertraline", "fluoxetine"], evidence_terms_b=["st john", "hypericum"],
+          next_step="Ask the prescriber to review the herbal product alongside the antidepressant."),
     # ---------------- Drug–Diet ----------------
     _rule(id="R-DF-01", category="Drug–Diet", title="Vitamin K antagonist with increased vitamin K intake",
           a_classes=["vitamin_k_antagonist"], b_classes=["vitamin_k_rich"], a_terms=["warfarin"], b_terms=["vitamin k"],
