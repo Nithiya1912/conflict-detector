@@ -36,7 +36,7 @@ On first start the backend creates `backend/cicd.db` (SQLite) and seeds the foll
 - 3 demo accounts
 - 7 synthetic cases, 6 of them pre-analysed
 - 3 sample diet plans
-- 16 synthetic evidence summaries
+- 19 synthetic evidence summaries
 - 20 test sessions
 - the Knowledge Graph relation set
 
@@ -196,7 +196,7 @@ cd frontend && npx playwright install chromium && npm run e2e   # 6 journeys (de
 
 ## Known limitations
 
-- The lexicon and rule set are small and hand-curated for demonstration (for example, St John's wort was added as a single rule). Severity values need clinical verification.
+- The lexicon and rule set are small and hand-curated for demonstration (for example, St John's wort was added with just a few rules). Severity values need clinical verification.
 - The evidence corpus is **synthetic** (clearly labelled). Add licensed guideline text through the Guideline Library (admin) for real retrieval.
 - TF-IDF retrieval is lexical. Swap in a dense embedding store for semantic recall.
 - Rejected findings are stored for evaluation. The system does **not** learn from them automatically.

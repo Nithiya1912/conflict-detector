@@ -10,6 +10,18 @@ ISSUER = "CICD AI synthetic demonstration corpus"
 LICENSE = "Synthetic text written for this prototype. Not a clinical guideline; do not cite."
 
 DOCS: list[tuple[str, str]] = [
+    ("SE-17 · SSRIs and NSAIDs (synthetic summary)", """
+## Bleeding risk
+An SSRI such as sertraline or fluoxetine taken together with an NSAID such as ibuprofen or naproxen is commonly described as increasing the risk of gastrointestinal bleeding.
+"""),
+    ("SE-18 · Warfarin and St John's wort (synthetic summary)", """
+## Reduced anticoagulant effect
+St John's wort (hypericum) is commonly described as reducing the effect of warfarin, which can lower the INR and reduce protection.
+"""),
+    ("SE-19 · Clopidogrel and omeprazole (synthetic summary)", """
+## Reduced activation
+Omeprazole is commonly described as reducing the activation of clopidogrel, which may weaken its antiplatelet effect.
+"""),
     ("SE-16 · SSRIs and St John's wort (synthetic summary)", """
 ## Serotonergic combination
 St John's wort (hypericum) has serotonergic activity. Taking it with an SSRI such as sertraline or fluoxetine is commonly described as raising the risk of serotonin syndrome.
